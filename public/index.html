@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131716">
+  <meta name="description" content="A shared pixel guestbook. Draw a little something, sign your name, and leave your mark.">
+  <title>Graffiti — leave a little mark.</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23131716'/%3E%3Cpath d='M8 8h16v5H13v6h6v-3h5v8H8z' fill='%23c1f888'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/specks.js" defer></script><script src="/props.js" defer></script><script src="/studio.js" defer></script><script src="/studio-file.js" defer></script><script src="/tour.js" defer></script><script src="/studio-tools.js" defer></script><script src="/guestbook.js" defer></script><script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Guestbook home"><svg viewBox="0 0 8 8" aria-hidden="true"><path fill="currentColor" d="M1 0h6v1h1v1H2v4h4V5H4V3h4v4H7v1H1V7H0V1h1z"/></svg><span id="brand-name">Graffiti</span><span class="brand-period">.</span></a>
+    <span class="byline">PIXEL GUESTBOOK</span>
+    <button class="quiet about-trigger">How it works</button>
+    <a id="open-full-wall" class="primary" href="/?draw=1" target="_blank" rel="noopener" hidden>Sign the wall ↗</a>
+    <button id="sign-wall" class="primary">Sign the wall</button>
+  </header>
+  <main class="workspace">
+    <section class="wall-area" aria-label="Shared graffiti wall">
+      <div class="wall-top">
+        <div class="wall-stats"><strong id="mark-count">Connecting…</strong><span id="capacity"></span></div>
+        <button id="toggle-welcome" class="text-button" hidden>Pick a square first</button>
+        <div id="discover" hidden>
+          <button id="find">Find a signature</button>
+          <button id="tour-start" title="Tour from oldest to newest">▷ Tour</button>
+          <button id="random">Surprise me</button>
+        </div>
+        <div id="placement" hidden>
+          <span>Pick a free square</span><button id="nearest" class="primary">Find me a spot</button><button id="cancel-place">Back to drawing</button>
+        </div>
+      </div>
+      <div class="wall-stage">
+        <div id="viewport" tabindex="0" aria-label="Wall. Drag to explore or move between tiles with arrow keys. Press Enter to choose."><div id="wall"></div></div>
+        <section id="welcome" hidden aria-labelledby="welcome-title">
+          <div class="invitation">
+            <span class="eyebrow">THE OPEN WALL</span>
+            <h1 id="welcome-title">Be the first to sign<span>.</span></h1>
+            <p>Leave a tiny drawing on the wall. Anyone can tap your square to see it.</p>
+            <div id="starter-shelf">
+              <div class="shelf-label">Pick a starter to edit <button id="shuffle" class="text-button">↻ Shuffle</button></div>
+              <div id="quick-picks"></div>
+            </div>
+            <div class="welcome-actions">
+              <button class="primary" id="start-blank">Draw your own</button>
+              <button id="see-all">Browse all starters</button>
+              <a class="primary" id="start-full" href="/?draw=1" target="_blank" rel="noopener" hidden>Open drawing studio ↗</a>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="wall-bottom">
+        <span id="connection" role="status">Connecting…</span>
+        <span id="wall-hint">Drag to move · Scroll to zoom</span>
+        <div class="zoom-controls">
+          <button id="zoom-out" aria-label="Zoom out">−</button><output id="zoom-label">100%</output><button id="zoom-in" aria-label="Zoom in">+</button><span></span>
+          <button id="fit-wall" title="See the whole wall">Fit</button><button id="home" title="Return to the newest signature">Home</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog id="editor" aria-label="Draw and sign the wall"><button class="close" aria-label="Back to the wall">×</button>
+    <aside class="studio" aria-label="Your drawing studio">
+      <div class="studio-heading">
+        <div><span class="eyebrow">01 / DRAW</span><h2>Make your mark</h2></div>
+        <button id="replay-drawing-tour" class="quiet guide-link">Drawing tour</button>
+      </div>
+      <div class="studio-shortcuts">
+        <button id="mobile-starters">Browse starters</button><button id="jump-sign">Name &amp; finish ↓</button>
+      </div>
+      <div class="studio-layout"><div class="paint-panel">
+      <div class="canvas-meta"><label for="size">CANVAS <select id="size"><option value="16">16 × 16</option><option value="32">32 × 32</option></select></label><button id="grid" class="text-button" aria-pressed="true">Grid on</button></div>
+      <div class="drawing-wrap"><canvas id="drawing" width="512" height="512" tabindex="0" aria-label="Pixel drawing canvas. Arrow keys move, space paints. Pencil P, eraser E, fill F, eyedropper I."></canvas></div>
+      <div class="tools" id="tools" role="group" aria-label="Drawing tools">
+        <button data-tool="pencil" class="selected" title="Draw pixels (P)" aria-pressed="true"><span class="tool-icon" aria-hidden="true">✎</span><span class="tool-name">Pencil</span></button>
+        <button data-tool="eraser" title="Erase pixels (E)" aria-pressed="false"><span class="tool-icon" aria-hidden="true">▱</span><span class="tool-name">Eraser</span></button>
+        <button data-tool="fill" title="Fill a connected area (F)" aria-pressed="false"><span class="tool-icon" aria-hidden="true">◩</span><span class="tool-name">Fill</span></button>
+        <button data-tool="pick" title="Pick a colour from your drawing (I)" aria-pressed="false"><span class="tool-icon" aria-hidden="true">⌾</span><span class="tool-name">Pick colour</span></button>
+        <button id="mirror" aria-label="Mirror drawing" title="Draw on both sides of the canvas" aria-pressed="false"><span class="tool-icon" aria-hidden="true">◧</span><span class="tool-name">Mirror</span></button>
+        <button id="undo" title="Undo your last change (Ctrl+Z)" aria-label="Undo"><span class="tool-icon" aria-hidden="true">↶</span><span class="tool-name">Undo</span></button>
+        <button id="redo" title="Restore the last undone change (Ctrl+Shift+Z)" aria-label="Redo"><span class="tool-icon" aria-hidden="true">↷</span><span class="tool-name">Redo</span></button>
+        <button id="clear" title="Clear the whole canvas" aria-label="Clear canvas"><span class="tool-icon" aria-hidden="true">×</span><span class="tool-name">Clear</span></button>
+      </div><p class="tool-tip" id="tool-tip" role="status">Pencil: paint individual pixels in your chosen colour.</p>
+      <div class="palette-heading" id="palette-heading"><span class="eyebrow">CHOOSE A COLOUR</span><label class="custom-color"><span class="custom-caption">Custom colour</span><input id="color" type="color" value="#c1f888" aria-label="Choose a custom colour"><span id="color-value">#C1F888</span></label></div><div id="palette" role="group" aria-label="Colour palette"></div>
+      <p class="tool-note"><span id="draft-state">Drafts save in this browser.</span></p></div><div class="settings-panel">
+      <div class="starter-row"><span>Need a starting point?</span><button id="browse-starters">Browse <span id="starter-count">the collection</span> ↗</button></div>
+      <details class="creative-tools" id="creative-tools"><summary>Letters, numbers &amp; symbols</summary><label for="stamp-text">Type pixel text <span>A–Z · uppercase</span></label><div class="stamp-input"><input id="stamp-text" maxlength="20" placeholder="HI ♥" autocomplete="off"><button id="stamp-use">Place text</button></div><label for="stamp-scale">Letter &amp; symbol size <output id="stamp-scale-value">1×</output></label><input id="stamp-scale" type="range" min="1" max="4" step="1" value="1"><div id="symbols" role="group" aria-label="Pixel symbols to stamp"></div><p id="stamp-note" role="status">Choose a size, then Place text and tap the canvas. Every pixel stays editable.</p></details>
+      <details class="creative-tools" id="resize-tools"><summary>Resize the whole drawing</summary><label for="art-scale">Drawing size <output id="art-scale-value">100%</output></label><input id="art-scale" type="range" min="25" max="200" step="25" value="100"><button id="resize-art" class="text-button">Apply size</button><p class="tool-note">Resizes all painted pixels together and centres them. Undo restores the original.</p></details>
+      <div class="tilt-tools" id="tilt-tools"><div><label for="tilt">Give it a tilt <output id="tilt-value">0°</output></label><input id="tilt" type="range" min="-45" max="45" step="1" value="0"><button id="tilt-reset" class="text-button">Straighten</button><p class="tool-note">Tilts the finished art. Keep drawing on the flat grid.</p></div><canvas id="tilt-preview" width="160" height="160" aria-label="Finished signature preview with tilt"></canvas></div>
+      <div class="signature"><span class="step-tag">02 / SIGN</span><label for="nickname">Your name <span>optional</span></label><input id="nickname" maxlength="24" placeholder="A passing speck" autocomplete="nickname"><label for="message">Message <span>optional</span> <span id="remaining">0 / 140</span></label><input id="message" maxlength="140" placeholder="Hello from my corner of the world."></div>
+      <button id="publish" class="primary" disabled>Choose a spot →</button>
+      <p class="post-note" id="post-note" role="status">Draw a pixel or choose a starter to continue.</p>
+      <button class="text-button" id="back-canvas">↑ Back to canvas</button>
+      <div class="file-actions" id="file-actions">
+        <button id="import" class="text-button">Open drawing</button>
+        <button id="save-editable" class="text-button">Save editable file</button>
+        <button id="download" class="text-button">Save PNG</button>
+        <input type="file" id="file" accept=".json,.speck.json,.graffiti.json" hidden>
+      </div>
+      <footer class="studio-footer"><span>MADE WITH <b>GRAFFITI</b></span><button id="moderate" class="text-button">Owner tools</button></footer>
+      </div></div>
+    </aside>
+    <div id="drawing-tour" hidden aria-live="polite">
+      <div id="tour-shade" aria-hidden="true"></div><div id="tour-spot" aria-hidden="true"></div>
+      <section class="tour-card" aria-label="Drawing board tour"><div class="tour-card-top"><span class="eyebrow">YOUR FIRST MARK</span><span id="drawing-tour-count">1 of 10</span></div>
+        <h2 id="drawing-tour-title">Start with the canvas</h2><p id="drawing-tour-copy"></p>
+        <div class="tour-card-actions"><button id="drawing-tour-skip" class="text-button">Skip tour</button><span class="tour-step-actions"><button id="drawing-tour-back" class="quiet">← Back</button><button id="drawing-tour-next" class="primary">Next →</button></span></div>
+      </section>
+    </div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="review" aria-labelledby="review-title">
+    <button class="close" aria-label="Back to placement">×</button>
+    <span class="eyebrow">03 / REVIEW</span>
+    <h2 id="review-title">Ready to post?</h2>
+    <canvas id="review-art" width="256" height="256" aria-label="Your finished drawing"></canvas>
+    <strong id="review-name"></strong>
+    <p id="review-message"></p>
+    <p id="review-spot" class="detail-meta"></p>
+    <p>This signature will be public. Keep your browser cookies to remove it later.</p>
+    <p role="alert" id="review-error"></p>
+    <button class="primary" id="confirm-post">Post to the wall</button>
+    <div class="dialog-actions"><button id="edit-again">Edit drawing</button><button id="repick">Change spot</button></div>
+  </dialog>
+  <dialog id="finder" aria-labelledby="finder-title">
+    <button class="close" aria-label="Close search">×</button>
+    <span class="eyebrow">GUESTBOOK</span><h2 id="finder-title">Find a signature</h2>
+    <div class="filters"><button id="all-marks" aria-pressed="true">All signatures</button><button id="mine" aria-pressed="false">My signatures</button></div>
+    <div id="search-warning">
+      <p>Visitors write their own names and messages. They may contain unscreened content. Show visitor signatures for this tab?</p>
+      <button class="primary" id="allow-search">Show visitor signatures</button>
+    </div>
+    <div id="search-panel" hidden>
+      <label for="query">Search by name or message</label>
+      <input id="query" type="search" autocomplete="off" placeholder="Type a name or a few words">
+      <p id="result-count" role="status"></p>
+      <div id="results"></div><button id="more-results" hidden>Show more</button>
+    </div>
+  </dialog>
+  <dialog id="detail" aria-label="Signature details"><button class="close" aria-label="Close">×</button><span class="eyebrow" id="detail-label">A MARK ON THE WALL</span><section id="view-warning" hidden><span class="warning-pixels" aria-hidden="true">▪ ▪ ▪</span><h2>The internet drew these.</h2><p>You might find tiny masterpieces… or the occasional digital wiener.</p><p>Art, names and messages aren’t screened. Want a closer look?</p><button id="reveal" class="primary">Show me the signatures ↗</button><button id="stay-dots" class="quiet">Back to the wall</button><p class="detail-meta">We’ll only ask once this visit.</p></section><section id="signature-content" hidden><canvas id="detail-art" width="256" height="256"></canvas><h2 id="detail-name"></h2><p id="detail-message"></p><p class="detail-meta" id="detail-date"></p></section><section id="tour-controls" aria-label="Signature tour" hidden><p id="tour-progress" role="status" aria-live="polite"></p><div class="tour-buttons"><button id="tour-previous" aria-label="Previous signature">← Previous</button><button id="tour-play" aria-label="Play signature tour">▷ Play</button><button id="tour-next" aria-label="Next signature">Next →</button></div><p id="tour-note">Oldest to newest · every signature has a stop.</p></section><div class="dialog-actions"><button id="share" class="primary">Copy link ↗</button><button id="report" class="quiet">Report</button><button id="hide-mark" class="quiet">Hide for me</button><button id="remove" class="danger" hidden>Remove my mark</button></div><p id="report-status" class="post-note"></p></dialog>
+  <dialog id="starters"><button class="close" aria-label="Close">×</button><span class="eyebrow">BORROW A LITTLE INSPIRATION</span><h2>Make one of these your own.</h2><p>Load a starter, recolour it, change any pixel. Undo brings back your previous drawing.</p><div class="library-filters"><label>Search<input id="starter-search" type="search" placeholder="Cat, chair, star…"></label><label>Collection<select id="starter-category"><option value="">All collections</option></select></label></div><p id="library-count" role="status"></p><div id="starter-gallery"></div><div class="library-pages"><button id="library-prev">← Previous</button><span id="library-page"></span><button id="library-next">Next →</button></div></dialog>
+  <dialog id="about"><button class="close" aria-label="Close">×</button><span class="eyebrow">PIXEL GUESTBOOK</span><h2>A guestbook.<br>With a little more colour.</h2><p>Draw something small, sign it if you like, and pick an empty spot. Check the preview and press Post to the wall. Your drawing appears behind a coloured square.</p><ol><li><b>Make it yours.</b> Draw from scratch or edit a starter.</li><li><b>Find your spot.</b> Tap an empty square before drawing or use Find me a spot afterwards.</li><li><b>Stay a little.</b> Tap a coloured square to see a signature. Use Find a signature to search or see your own posts.</li></ol><p>Keep it kind. No hate, personal information, or explicit imagery. Report a mark if it doesn’t belong here. Reporting sends it to the wall owner; hiding only changes what you see.</p><p class="detail-meta">Your draft stays on this device. Posted art is public and is not automatically screened. Keep this browser’s cookies to remove your own marks later. Viewing consent lasts for this tab’s session; hidden pixels are remembered on this device when storage is available.</p><div class="preference-actions"><button id="reset-viewing">Ask before artwork again</button><button id="reset-hidden">Restore hidden squares</button></div><button class="primary close-about">Sign the wall ↗</button></dialog>
+  <dialog id="admin"><button class="close" aria-label="Close">×</button><span class="eyebrow">WALL OWNER</span><h2>Keep the wall kind.</h2><form id="admin-form"><label for="admin-key">Owner key</label><input id="admin-key" type="password" autocomplete="off" required><button class="primary">Review reports</button></form><p id="admin-status" role="status"></p><div id="reports"></div><details class="embed-help"><summary>Add this guestbook to a website</summary><p>Copy this widget into your page. Visitors see the pixel wall here and open the full studio to sign.</p><label for="embed-code">Embed HTML</label><textarea id="embed-code" rows="5" readonly></textarea><button id="copy-embed">Copy embed code</button><p id="embed-sites"></p></details></dialog>
+</body>
+</html>

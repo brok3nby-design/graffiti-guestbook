@@ -1,0 +1,29 @@
+// Cloudflare Worker settings for Graffiti.
+// The database ID below is a placeholder. The Deploy to Cloudflare button
+// creates a new, empty database in your own account and fills in its ID.
+// Deploying by hand? Run `npx wrangler d1 create graffiti-guestbook` and
+// paste the ID it prints here.
+{
+  "name": "graffiti-guestbook",
+  "main": "cloudflare/worker.mjs",
+  "compatibility_date": "2026-09-22",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./cloudflare/assets",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "vars": {
+    "GRAFFITI_TITLE": "Graffiti",
+    "GRAFFITI_ACCENT": "#c1f888",
+    "GRAFFITI_EMBED_ORIGINS": ""
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "graffiti-guestbook",
+      "database_id": "00000000-0000-4000-8000-000000000000",
+      "migrations_dir": "cloudflare/migrations"
+    }
+  ]
+}

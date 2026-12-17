@@ -1,0 +1,60 @@
+{
+  "name": "graffiti-guestbook",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Graffiti: a free, self-hosted pixel art guestbook for your website. Visitors draw a tiny picture and sign a shared wall. Runs on Node.js + SQLite or Cloudflare Workers + D1.",
+  "keywords": [
+    "guestbook",
+    "pixel-art",
+    "self-hosted",
+    "cloudflare-workers",
+    "cloudflare-d1",
+    "sqlite",
+    "nodejs",
+    "indie-web"
+  ],
+  "homepage": "https://github.com/brok3nby-design/graffiti-guestbook#readme",
+  "bugs": {
+    "url": "https://github.com/brok3nby-design/graffiti-guestbook/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brok3nby-design/graffiti-guestbook.git"
+  },
+  "license": "MIT",
+  "author": "Brok3n by Design (https://www.brok3nbydesign.com)",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "test": "node --test server.test.js guestbook.test.js tour.test.js backup.test.js studio-tools.test.js cloudflare/worker.test.mjs",
+    "backup": "node --env-file-if-exists=.env backup.js",
+    "build": "node cloudflare/build.js",
+    "dev:cloudflare": "node cloudflare/build.js && wrangler d1 migrations apply DB --local && wrangler dev",
+    "predeploy": "wrangler d1 migrations apply DB --remote",
+    "deploy": "node cloudflare/build.js && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.169.1"
+  },
+  "cloudflare": {
+    "bindings": {
+      "ADMIN_TOKEN": {
+        "description": "Your private **owner key** for reviewing reports and removing posts. Use a long random value, for example from `openssl rand -hex 32`. Posting stays off until it is set."
+      },
+      "GRAFFITI_TITLE": {
+        "description": "Name shown in the header and browser tab (up to 48 characters)."
+      },
+      "GRAFFITI_ACCENT": {
+        "description": "Accent colour as a light six-digit hex value, for example `#c1f888`."
+      },
+      "GRAFFITI_EMBED_ORIGINS": {
+        "description": "Websites allowed to embed the wall, comma-separated, for example `https://example.org`. Leave blank to allow only the wall itself."
+      },
+      "DB": {
+        "description": "A new, empty D1 database just for your guestbook."
+      }
+    }
+  }
+}

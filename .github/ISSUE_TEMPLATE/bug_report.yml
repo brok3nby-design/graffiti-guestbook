@@ -1,0 +1,61 @@
+name: Bug report
+description: Something in Graffiti doesn't work as described.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this. **Please don't post owner keys, database files, backups or other people's posts here.** Security problems go through [SECURITY.md](https://github.com/brok3nby-design/graffiti-guestbook/blob/main/SECURITY.md) instead.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe it from a visitor's or wall owner's point of view.
+      placeholder: When I tap "Post to the wall", the button spins and nothing appears.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the wall
+        2. Click "Sign the wall"
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: hosting
+    attributes:
+      label: How is your wall hosted?
+      options:
+        - Local trial on my computer (npm start / Start-Graffiti.cmd)
+        - Node.js on a server
+        - Cloudflare (Deploy button)
+        - Cloudflare (by hand with Wrangler)
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Graffiti version
+      description: From package.json, or the release you downloaded.
+      placeholder: 1.0.0
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Firefox 140 on Windows 11 / Safari on iPhone 15
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error messages or logs
+      description: Anything from the browser console, the terminal or Wrangler. Remove keys and visitor content first.
+      render: text
