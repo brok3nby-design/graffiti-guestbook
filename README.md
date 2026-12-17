@@ -10,7 +10,7 @@
 
 [**Live demo**](https://graffiti.brok3nbydesign.com/) · [Install](#install-it-on-your-computer) · [Deploy to Cloudflare](#deploy-to-cloudflare) · [Embed it](#add-it-to-your-website) · [Customise](#customise-it)
 
-![The Graffiti wall: a dark grid with coloured squares, one per visitor signature](docs/screenshots/wall.png)
+![A visitor draws a pixel smiley, signs it "Dev — was here :)", previews it and posts it to the Graffiti wall](docs/screenshots/demo.gif)
 
 </div>
 
@@ -65,6 +65,8 @@ Graffiti is made by [Brok3n by Design](https://www.brok3nbydesign.com), an indep
 | ![The drawing studio with a barrel starter loaded on the canvas](docs/screenshots/drawing-studio.png) | ![The starter gallery: anchor, arch, banner, bat, bee and more](docs/screenshots/starters.png) |
 | **A signature** | **On a phone** |
 | ![A signature card: a yellow star drawing, the name Rui and a sparkle message](docs/screenshots/signature.png) | ![The wall and the drawing studio on a phone](docs/screenshots/phone.png) |
+| **The wall** | |
+| ![The Graffiti wall: a dark grid with coloured squares, one per visitor signature](docs/screenshots/wall.png) | |
 
 Try it yourself on the [live demo](https://graffiti.brok3nbydesign.com/), the guestbook on our studio site. Please be kind: it's a real wall with real visitors.
 
