@@ -36,7 +36,7 @@
     "deploy": "node cloudflare/build.js && wrangler deploy"
   },
   "devDependencies": {
-    "wrangler": "4.169.1"
+    "wrangler": "4.177.0"
   },
   "cloudflare": {
     "bindings": {
